@@ -6,7 +6,7 @@ from wards import is_reviewer
 from .core.LatexContext import LatexContext
 from .core.LatexGuild import LatexGuild
 from .core.LatexUser import LatexUser
-from .core.tex_utils import ParseMode, TexNameStyle
+from .core.tex_utils import ParseMode
 from .module import latex_module as module
 
 
@@ -70,9 +70,6 @@ async def cmd_texas(ctx: Context, flags: dict):
     if not source:
         return await ctx.error_reply("Codeblock is there, but you ought to specify `tex` or `latex` as the language.")
 
-    # Since luser is the "as" user, force namestyle 4 (reaction-based)
-    # Also pass the ID of the real user as mask_id
-    luser.namestyle = TexNameStyle.RUNNINGAS
     target_id = str(flags["u"])
 
     match ctx.alias.lower():

@@ -117,7 +117,8 @@ class LatexContext:
         return self.luser.keepsourcefor
 
     def get_header_name(self):
-        match self.luser.namestyle:
+        namestyle = TexNameStyle.RUNNINGAS if self._mask_id is not None else self.luser.namestyle
+        match namestyle:
             case TexNameStyle.HIDDEN:
                 name = ""
             case TexNameStyle.MENTION:
@@ -133,7 +134,7 @@ class LatexContext:
                 sender_name: str = str(self.ctx.author.id)
                 name = f"-# <@{discord.utils.escape_mentions(discord.utils.escape_markdown(sender_name))}> running as <@{discord.utils.escape_mentions(discord.utils.escape_markdown(target_name))}>"
             case _:
-                raise ValueError(f"Unknown LatexUser namestyle `{self.luser.namestyle}`.")
+                raise ValueError(f"Unknown LatexUser namestyle `{namestyle}`.")
         return name
 
     def get_header(self):
